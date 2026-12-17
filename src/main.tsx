@@ -2,11 +2,12 @@ import { StrictMode, useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { createRootRoute, createRoute, createRouter, Link, RouterProvider } from '@tanstack/react-router'
 import {
-  ArrowDown, ArrowRight, ArrowUp, ArrowUpRight, BriefcaseBusiness, Bug, Check, ChevronDown,
+  ArrowDown, ArrowRight, ArrowUp, ArrowUpRight, BriefcaseBusiness, Bug, Check,
   ClipboardCheck, Copy, Download, GraduationCap, Mail, MapPin, Menu, Rocket, X,
 } from 'lucide-react'
 import { Mascot, ProjectArt, Underline } from './Artwork'
 import { Dialog, BugHunt } from './Dialog'
+import { SkillIcon } from './SkillIcon'
 import { email, linkedin, projects, skills } from './content'
 import './style.css'
 
@@ -162,15 +163,23 @@ function Experience() {
 }
 
 function Skills() {
-  return <section id="skills" className="wrap section split">
-    <h2>Skills & tools<span>.</span></h2>
-    <div>{skills.map(({title, items}, i) =>
-      <details key={title} open={i === 0}>
-        <summary>{title}<ChevronDown size={21}/></summary>
-        <ul className="tags">{items.map(item => <li key={item}>{item}</li>)}</ul>
-      </details>)}
-    </div>
-  </section>
+  return (
+    <section id="skills" className="wrap section" aria-labelledby="skills-title">
+      <h2 id="skills-title">Skills & tools<span>.</span></h2>
+      <div className="skill-grid">
+        {skills.map(({ icon, title, items }) => (
+          <div className="skill-group" data-icon={icon} key={icon}>
+            <h3><SkillIcon name={icon} />{title}</h3>
+            <ul>
+              {items.map(item => (
+                <li key={item}><Check aria-hidden="true" size={17} strokeWidth={2.5} />{item}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+  )
 }
 
 function Contact() {

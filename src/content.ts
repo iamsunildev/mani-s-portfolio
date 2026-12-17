@@ -41,8 +41,8 @@ export const projects = [
 ] as const
 
 export const skills = [
-  { title: 'Manual testing', items: ['Functional testing', 'Regression testing', 'Integration testing', 'End-to-end testing', 'Exploratory testing', 'Smoke & sanity testing', 'UAT', 'Negative testing', 'Boundary value analysis'] },
-  { title: 'Tools & workflow', items: ['Postman', 'Jira', 'MySQL', 'CI/CD', 'Agile', 'API testing', 'Root cause analysis'] },
-  { title: 'Mobile, web & AI', items: ['iOS', 'Android', 'Cross-browser testing', 'Payment gateways', 'LLM output validation', 'AI explanation review'] },
-  { title: 'Test documentation', items: ['Requirement analysis', 'Test plans', 'Test scenarios', 'Test cases', 'Traceability matrices', 'Bug reports', 'Test execution reports'] },
-]
+  { icon: 'testing', title: 'Manual testing', items: ['Functional testing', 'Regression testing', 'Integration testing', 'End-to-end testing', 'Exploratory testing', 'Smoke & sanity testing', 'UAT', 'Negative testing', 'Boundary value analysis'] },
+  { icon: 'tools', title: 'Tools & workflow', items: ['Postman', 'Jira', 'MySQL', 'CI/CD', 'Agile', 'API testing', 'Root cause analysis'] },
+  { icon: 'mobile', title: 'Mobile, web & AI', items: ['iOS', 'Android', 'Cross-browser testing', 'Payment gateways', 'LLM output validation', 'AI explanation review'] },
+  { icon: 'docs', title: 'Test documentation', items: ['Requirement analysis', 'Test plans', 'Test scenarios', 'Test cases', 'Traceability matrices', 'Bug reports', 'Test execution reports'] },
+] as const
